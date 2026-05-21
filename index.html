@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2PA Scrub - Remove Content Credentials from AI-generated images</title>
+    <meta name="description" content="C2PA Scrub is a free Windows app that strips Content Credentials (C2PA), EXIF, XMP, and other metadata from PNG, JPEG, and WebP images. Offline. No telemetry.">
+    <meta property="og:title" content="C2PA Scrub">
+    <meta property="og:description" content="Remove Content Credentials (C2PA) and metadata from AI-generated images. Free, offline Windows app.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f172a'/%3E%3Crect x='14' y='18' width='36' height='28' rx='4' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M18 38 L26 30 L32 38 L40 28 L46 42 Z' fill='%2338bdf8'/%3E%3Ccircle cx='40' cy='25' r='3' fill='%23a7f3d0'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-top: #0f172a;
+            --bg-bot: #1e293b;
+            --surface: #1f2937;
+            --stroke: #334155;
+            --ink: #e2e8f0;
+            --ink-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #a7f3d0;
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+            color: var(--ink);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .wrap { max-width: 880px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+        header { margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
+        .logo {
+            width: 48px; height: 48px; border-radius: 10px; background: #0f172a;
+            display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            border: 1px solid #1e293b;
+        }
+        .logo svg { width: 28px; height: 28px; }
+        .brand { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 1rem;
+            font-weight: 800;
+        }
+        h1 .accent { color: var(--accent); }
+        .lede { font-size: 1.2rem; color: var(--ink-muted); margin: 0 0 2.5rem; max-width: 640px; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 4rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.7rem 1.2rem; border-radius: 8px;
+            text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .btn-primary { background: var(--accent); color: #0a1220; }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(56,189,248,0.4); }
+        .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--stroke); }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+        h2 { font-size: 1.5rem; margin: 3rem 0 1rem; letter-spacing: -0.02em; }
+        p { margin: 0.75rem 0; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .feature {
+            background: var(--surface); border: 1px solid var(--stroke);
+            border-radius: 10px; padding: 1.2rem;
+        }
+        .feature h3 { margin: 0 0 0.4rem; font-size: 1rem; color: var(--accent); }
+        .feature p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+        code {
+            background: rgba(255,255,255,0.06); padding: 0.15rem 0.4rem;
+            border-radius: 4px; font-size: 0.9em; color: var(--accent-2);
+        }
+        .note {
+            background: rgba(56,189,248,0.08); border-left: 3px solid var(--accent);
+            padding: 1rem 1.2rem; border-radius: 0 6px 6px 0; margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+        footer {
+            margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--stroke);
+            color: var(--ink-muted); font-size: 0.9rem;
+            display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between;
+        }
+        footer a { color: var(--ink-muted); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="14" width="44" height="36" rx="5" fill="none" stroke="#38bdf8" stroke-width="3"/>
+                    <path d="M14 44 L24 32 L32 42 L42 28 L50 50 Z" fill="#38bdf8"/>
+                    <circle cx="42" cy="24" r="3" fill="#a7f3d0"/>
+                </svg>
+            </div>
+            <div class="brand">C2PA Scrub</div>
+        </header>
+
+        <h1>Strip C2PA from<br><span class="accent">AI-generated images.</span></h1>
+        <p class="lede">A free Windows app that removes Content Credentials, EXIF, XMP, and every other metadata block from PNG, JPEG, and WebP files. Drag, drop, done. Offline. No accounts. No telemetry.</p>
+
+        <div class="cta-row">
+            <a class="btn btn-primary" href="#">Get it from the Microsoft Store</a>
+            <a class="btn btn-ghost" href="https://github.com/naqeebali-shamsi/c2pa-scrub">View on GitHub</a>
+            <a class="btn btn-ghost" href="privacy.html">Privacy policy</a>
+        </div>
+
+        <h2>What it does</h2>
+        <p>When you save an image generated by Imagen, Gemini, ChatGPT, Firefly, or any other C2PA-aware tool, a cryptographically-signed provenance manifest gets embedded inside the file. C2PA Scrub removes that manifest (and every other metadata block) at the byte level, without re-encoding the image.</p>
+        <p>Pixel data is bitwise identical before and after. Color profiles are preserved. Your image just loses its metadata wrapper.</p>
+
+        <h2>Features</h2>
+        <div class="features">
+            <div class="feature"><h3>C2PA aware</h3><p>Specifically targets the <code>caBX</code> PNG chunk and <code>APP11</code> JUMBF JPEG marker used by AI image tools.</p></div>
+            <div class="feature"><h3>Three formats</h3><p>PNG, JPEG, and WebP. The three formats AI image tools actually output.</p></div>
+            <div class="feature"><h3>GUI + CLI</h3><p>Drag-and-drop for one-off jobs, headless CLI with glob and recursion for scripts and CI.</p></div>
+            <div class="feature"><h3>Lossless</h3><p>Byte-level chunk and marker stripping. Pixel data is never touched.</p></div>
+            <div class="feature"><h3>Offline</h3><p>Zero outbound network calls. Runs on an air-gapped machine. Verifiable with Wireshark.</p></div>
+            <div class="feature"><h3>Free</h3><p>No ads, no paid tier, no upsells.</p></div>
+        </div>
+
+        <h2>What does not get stripped</h2>
+        <p>Steganographic watermarks like Google SynthID are baked into the pixels themselves. C2PA Scrub does not modify pixels, so those signals are not removed. If your priority is bypassing in-pixel watermarks, you need a different category of tool, since it requires a lossy re-encoding step.</p>
+
+        <div class="note">
+            <strong>Honest framing:</strong> C2PA is a useful standard for journalism and authentication. Removing it is a personal-control decision, not an evasion tool. If you are publishing AI-generated content to platforms that require provenance disclosure, leave the manifest in place.
+        </div>
+
+        <footer>
+            <span>C2PA Scrub by Naqeeb Shamsi</span>
+            <span>
+                <a href="https://github.com/naqeebali-shamsi/c2pa-scrub">GitHub</a> &middot;
+                <a href="privacy.html">Privacy</a>
+            </span>
+        </footer>
+    </div>
+</body>
+</html>
